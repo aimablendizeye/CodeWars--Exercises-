@@ -599,3 +599,41 @@ function lowestProduct(input) {
     
 }
 console.log(lowestProduct("2345611117899")); 
+
+
+
+// Q 17 
+
+// Write a function that takes a string and returns an array of the repeated characters (letters, numbers, whitespace) in the string.
+
+// If a charater is repeated more than once, only show it once in the result array.
+
+// Characters should be shown by the order of their first repetition. Note that this may be different from the order of first appearance of the character.
+
+// Characters are case sensitive.
+
+// Examples:
+// remember("apple") => returns ["p"]
+// remember("apPle") => returns []          // no repeats, "p" != "P"
+// remember("pippi") => returns ["p","i"]   // show "p" only once
+// remember('Pippi') => returns ["p","i"] 
+
+
+function getDuplicate (str) {
+
+ let duplicate = new Set()
+ let seen = new Set()
+ for (let char of str) {
+     if(seen.has(char)) {
+        duplicate.add(char)
+     }
+   else {
+     seen.add(char);
+   }
+      
+ }
+  return Array.from(duplicate)
+
+}
+
+console.log(getDuplicate("programming"));
