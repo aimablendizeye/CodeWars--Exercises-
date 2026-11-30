@@ -692,3 +692,34 @@ function decode(string) {
    if (string.length == 0)return ""
     return string.replaceAll(/1/gi,"a").replaceAll(/2/gi,"e").replaceAll(/3/gi,"i").replaceAll(/4/gi,"o").replaceAll(/5/gi,"u")
 }
+
+
+// Q 20 
+
+// You are given a string of numbers between 0-9. Find the average of these numbers and return it as a floored whole number (ie: no decimal places) written out as a string. Eg:
+
+// "zero nine five two" -> "four"
+
+// If the string is empty or includes a number greater than 9, return "n/a"
+
+
+function averageWord(str) {
+  var words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+
+  if (str === "") return "n/a";
+
+  var parts = str.split(" ");
+  var sum = 0;
+
+  for (var i = 0; i < parts.length; i++) {
+    var index = words.indexOf(parts[i]);
+    if (index === -1) return "n/a";
+    sum = sum + index;
+  }
+
+  return words[Math.floor(sum / parts.length)];
+}
+
+console.log(averageWord("zero nine five two")); // "four"
+console.log(averageWord(""));                   // "n/a"
+console.log(averageWord("one ten two"));        // "n/a"
